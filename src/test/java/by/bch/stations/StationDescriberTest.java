@@ -24,4 +24,11 @@ class StationDescriberTest {
         assertEquals("Гомель-Сортировочный: сортировочная станция, формирование составов",
                 new StationDescriber().describe(station));
     }
+
+    @Test
+    void border() {
+        Station station = StationFactory.create(StationType.BORDER, "Брузги");
+        assertEquals("Брузги: пограничная станция, таможенный контроль",
+                new StationDescriber().describe(station));
+    }
 }
