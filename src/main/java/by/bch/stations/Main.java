@@ -9,6 +9,7 @@ public class Main {
         registry.add(StationFactory.create(StationType.SORTING, "Гомель-Сортировочный"));
         registry.add(StationFactory.create(StationType.PASSENGER, "Гомель-Пассажирский"));
         registry.add(StationFactory.create(StationType.FREIGHT, "Речица"));
+        registry.add(StationFactory.create(StationType.BORDER, "Брузги"));
 
         System.out.print(new ReportPrinter().print(registry.getStations(), "text"));
         System.out.println(new StationDescriber().describe(registry.getStations().get(0)));

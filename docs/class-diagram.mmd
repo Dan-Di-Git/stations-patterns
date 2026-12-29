@@ -1,0 +1,48 @@
+classDiagram
+    direction LR
+
+    namespace FactoryPattern {
+        class StationFactory {
+            +create(type: StationType, name: String) Station
+        }
+        class StationType {
+            <<enumeration>>
+            PASSENGER
+            FREIGHT
+            SORTING
+            BORDER
+        }
+        class Station {
+            -name: String
+            -type: StationType
+            -tracks: int
+            +getName() String
+            +getType() StationType
+            +getTracks() int
+        }
+    }
+
+    namespace ObserverPattern {
+        class StationRegistry {
+            -stations: List~Station~
+            -listeners: List~StationListener~
+            +subscribe(listener: StationListener) void
+            +add(station: Station) void
+            +getStations() List~Station~
+        }
+        class StationListener {
+            +stationAdded(station: Station) void
+        }
+    }
+
+    StationFactory ..> StationType : использует
+    StationFactory ..> Station : создаёт
+    StationRegistry o-- Station : хранит
+    StationRegistry o-- StationListener : хранит подписчиков
+    StationListener ..> Station : получает
+
+    note for StationFactory "Factory: Фабрика (Создатель)"
+    note for Station "Factory: Продукт (Product)"
+    note for StationType "Factory: тип продукта, по нему выбираются параметры"
+    note for StationRegistry "Observer: Издатель (Subject)"
+    note for StationListener "Observer: Подписчик (Observer)"
